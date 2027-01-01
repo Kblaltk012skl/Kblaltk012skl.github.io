@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adem Kaya İnşaat | Beton Silme & Parlatma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0a08;
+      --bg-card: #14120e;
+      --bg-card-hover: #1b1812;
+      --gold: #d4a644;
+      --gold-light: #f0cf7b;
+      --gold-dark: #a67c25;
+      --text: #f5f2ea;
+      --muted: #b5ae9e;
+      --border: rgba(212, 166, 68, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Üst Bilgi Şeridi */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: #0e0c09;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px 16px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 10, 8, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-diamond {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--gold);
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .logo-diamond span {
+      transform: rotate(-45deg);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text {
+      line-height: 1.15;
+    }
+
+    .brand-text .name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text);
+    }
+
+    .brand-text .sub {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #14110a;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-gold:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* Hero Bölümü */
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212, 166, 68, 0.14), transparent 45%),
+        linear-gradient(180deg, rgba(11, 10, 8, 0.85), rgba(11, 10, 8, 1));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.12;
+      font-weight: 700;
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 3'lü Özellik Şeridi */
+    .highlights {
+      border-bottom: 1px solid var(--border);
+      background: #100e0a;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    .highlight-item h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .highlight-item p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Bölüm Genel Stilleri */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Hizmetler Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px 24px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 20px;
+      margin-bottom: 18px;
+      background: rgba(212, 166, 68, 0.06);
+    }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Kalite / Hakkımızda Bölümü */
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 40px 28px;
+    }
+
+    .about-box h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4.5vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 720px;
+      margin-bottom: 14px;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 24px 0 30px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .check-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Nasıl Çalışıyoruz? (01-04) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 26px 20px;
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .step-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* İletişim / Teklif Bölümü */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .contact-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .contact-card .desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 0;
+    }
+
+    .info-label {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .info-val {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .contact-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .about-box {
+        padding: 48px 44px;
+      }
+      .contact-card {
+        padding: 44px 40px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .highlights-grid {
+        gap: 10px;
+      }
+      .highlight-item h3 {
+        font-size: 16px;
+      }
+      .highlight-item p {
+        font-size: 11.5px;
+      }
+      .btn-gold {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    Profesyonel zemin çözümleri · Adem Kaya İnşaat · Beton Silme &amp; Parlatma
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="logo-diamond"><span>AK</span></div>
+        <div class="brand-text">
+          <div class="name">ADEM KAYA</div>
+          <div class="sub">İNŞAAT</div>
+        </div>
+      </a>
+      <a href="#iletisim" class="btn-gold">Teklif Alın</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">SAĞLAM ZEMİNLER · GÜÇLÜ YAPILAR</div>
+        <h1>Betonun gücünü <span>parlaklıkla</span> buluşturuyoruz.</h1>
+        <p>
+          Adem Kaya İnşaat olarak endüstriyel alanlardan otoparklara, fabrika ve depolardan
+          ticari mekânlara kadar beton silme ve parlatma çözümleri sunuyoruz.
+        </p>
+        <div class="hero-actions">
+          <a href="#iletisim" class="btn-gold">Ücretsiz Keşif Talep Edin ↗</a>
+          <a href="#hizmetler" class="btn-outline">Hizmetlerimizi İnceleyin</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öne Çıkanlar -->
+    <div class="highlights">
+      <div class="container highlights-grid">
+        <div class="highlight-item">
+          <h3>Endüstriyel</h3>
+          <p>Yoğun kullanıma uygun zeminler</p>
+        </div>
+        <div class="highlight-item">
+          <h3>Profesyonel</h3>
+          <p>İşinize uygun uygulama yaklaşımı</p>
+        </div>
+        <div class="highlight-item">
+          <h3>Parlak</h3>
+          <p>Temiz ve modern yüzey görünümü</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hizmetler -->
+    <section id="hizmetler">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">HİZMETLERİMİZ</div>
+          <h2>Her alana uygun zemin çözümleri</h2>
+          <p>
+            İhtiyacınıza göre planlanan uygulamalarla zeminlerinizi daha estetik,
+            kullanışlı ve bakımı kolay hâle getirmeyi hedefliyoruz.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">✦</div>
+            <h3>Beton Silme &amp; Parlatma</h3>
+            <p>Beton yüzeylerin kontrollü şekilde işlenmesi ve pürüzsüz, parlak bir görünüm kazanması için uygulamalar.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">▦</div>
+            <h3>Endüstriyel Zeminler</h3>
+            <p>Atölye ve üretim alanlarının günlük kullanım ihtiyaçlarına göre zemin hazırlığı ve yüzey iyileştirme.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">⌂</div>
+            <h3>Otopark Zeminleri</h3>
+            <p>Otoparklarda temiz, düzenli ve bakımı kolay yüzeyler için profesyonel zemin uygulamaları.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">▤</div>
+            <h3>Fabrika Zeminleri</h3>
+            <p>Geniş alanlarda iş akışını ve kullanım yoğunluğunu dikkate alan uygulama planlaması.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">▣</div>
+            <h3>Depo Zeminleri</h3>
+            <p>Depolama ve lojistik alanlarında işlevselliği destekleyen zemin yüzeyi çözümleri.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">◇</div>
+            <h3>Ticari Alanlar</h3>
+            <p>Mağaza, showroom ve diğer ticari mekânlarda modern ve dikkat çekici zemin görünümü.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hakkımızda / Kalite -->
+    <section>
+      <div class="container">
+        <div class="about-box">
+          <div class="eyebrow">ADEM KAYA İNŞAAT</div>
+          <h2>Detaylarda özen, zeminde kalite.</h2>
+          <p>
+            Her projenin ihtiyacı farklıdır. Bu nedenle uygulama öncesinde alanın kullanım amacını,
+            mevcut yüzey durumunu ve beklentilerinizi değerlendirerek uygun çözümü belirlemeyi önemsiyoruz.
+          </p>
+          <p>
+            Hedefimiz; işlevsellik, estetik ve uzun vadeli kullanım beklentilerini bir araya getiren sonuçlar sunmak.
+          </p>
+          <ul class="checklist">
+            <li><span class="check-badge">✓</span> Projenize özel ihtiyaç değerlendirmesi</li>
+            <li><span class="check-badge">✓</span> Uygun ekipman ve yöntem seçimi</li>
+            <li><span class="check-badge">✓</span> İş planına ve alanın kullanımına özen</li>
+            <li><span class="check-badge">✓</span> Uygulama boyunca açık iletişim</li>
+          </ul>
+          <a href="#iletisim" class="btn-gold">Projenizi Konuşalım</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Süreç -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">NASIL ÇALIŞIYORUZ?</div>
+          <h2>Basit ve şeffaf bir süreç</h2>
+          <p>İlk görüşmeden uygulama tamamlanana kadar ihtiyacınıza uygun bir yol haritası oluşturuyoruz.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>İhtiyacı Dinliyoruz</h3>
+            <p>Alan, kullanım yoğunluğu ve beklentileriniz hakkında bilgi alıyoruz.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Alanı Değerlendiriyoruz</h3>
+            <p>Uygun olduğunda yerinde keşif ile yüzey koşullarını inceliyoruz.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Plan ve Teklif</h3>
+            <p>İş kapsamını ve uygulama yaklaşımını netleştiriyoruz.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Uygulama</h3>
+            <p>Kararlaştırılan plana göre çalışmayı özenle yürütüyoruz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İletişim -->
+    <section id="iletisim">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">İLETİŞİM</div>
+          <h2>Projeniz için teklif alın</h2>
+          <p>WhatsApp veya telefon üzerinden doğrudan ulaşarak projeniz hakkında bilgi verebilirsiniz.</p>
+        </div>
+
+        <div class="contact-card">
+          <h3>Adem Kaya İnşaat</h3>
+          <div class="desc">Beton silme ve parlatma hizmetleri</div>
+
+          <div class="info-row">
+            <div class="info-label">HİZMET ALANLARI</div>
+            <div class="info-val">Endüstriyel zemin · Otopark · Fabrika · Depo · Ticari alan</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">TELEFON</div>
+            <div class="info-val">05XX XXX XX XX</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">E-POSTA</div>
+            <div class="info-val">info@ademkayainsaat.com</div>
+          </div>
+
+          <div class="contact-actions">
+            <!-- Numarayı 905XXXXXXXXX formatında değiştir -->
+            <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20beton%20silme%20ve%20parlatma%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn-gold">
+              WhatsApp ile Teklif Alın
+            </a>
+            <a href="tel:+905XXXXXXXXX" class="btn-outline">Hemen Ara</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Adem Kaya İnşaat · Tüm hakları saklıdır.
+    </div>
+  </footer>
+
+<section id="katalog" style="padding:40px 16px;background:#111;color:#fff;font-family:sans-serif;"><h2 style="text-align:center;margin-bottom:24px;">Yaptığımız İşler</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:1100px;margin:0 auto;"><div style="background:#1c1c1c;border-radius:10px;overflow:hidden;border:1px solid #333;"><img src="img/IMG-20261231-WA0000.jpg" style="width:100%;height:170px;object-fit:cover;cursor:pointer;" onclick="window.open(this.src)"><div style="padding:10px;font-size:13px;text-align:center;">Kapalı Otopark Zemin Parlatma</div></div><div style="background:#1c1c1c;border-radius:10px;overflow:hidden;border:1px solid #333;"><img src="img/IMG-20261231-WA0001.jpg" style="width:100%;height:170px;object-fit:cover;cursor:pointer;" onclick="window.open(this.src)"><div style="padding:10px;font-size:13px;text-align:center;">Endüstriyel Beton Silim</div></div><div style="background:#1c1c1c;border-radius:10px;overflow:hidden;border:1px solid #333;"><img src="img/IMG-20261231-WA0002.jpg" style="width:100%;height:170px;object-fit:cover;cursor:pointer;" onclick="window.open(this.src)"><div style="padding:10px;font-size:13px;text-align:center;">Vakumlu Zemin Hazırlığı</div></div><div style="background:#1c1c1c;border-radius:10px;overflow:hidden;border:1px solid #333;"><img src="img/IMG-20261231-WA0003.jpg" style="width:100%;height:170px;object-fit:cover;cursor:pointer;" onclick="window.open(this.src)"><div style="padding:10px;font-size:13px;text-align:center;">Otopark Zemin Teslimi</div></div><div style="background:#1c1c1c;border-radius:10px;overflow:hidden;border:1px solid #333;"><img src="img/IMG-20261231-WA0004.jpg" style="width:100%;height:170px;object-fit:cover;cursor:pointer;" onclick="window.open(this.src)"><div style="padding:10px;font-size:13px;text-align:center;">Sulu Beton Kazıma</div></div><div style="background:#1c1c1c;border-radius:10px;overflow:hidden;border:1px solid #333;"><img src="img/IMG-20261231-WA0005.jpg" style="width:100%;height:170px;object-fit:cover;cursor:pointer;" onclick="window.open(this.src)"><div style="padding:10px;font-size:13px;text-align:center;">Perdah Makinesi Uygulaması</div></div><div style="background:#1c1c1c;border-radius:10px;overflow:hidden;border:1px solid #333;"><img src="img/IMG-20261231-WA0006.jpg" style="width:100%;height:170px;object-fit:cover;cursor:pointer;" onclick="window.open(this.src)"><div style="padding:10px;font-size:13px;text-align:center;">Fabrika Parlak Beton Silim</div></div><div style="background:#1c1c1c;border-radius:10px;overflow:hidden;border:1px solid #333;"><img src="img/IMG-20261231-WA0007.jpg" style="width:100%;height:170px;object-fit:cover;cursor:pointer;" onclick="window.open(this.src)"><div style="padding:10px;font-size:13px;text-align:center;">Zemin Pürüz Giderme</div></div></div></section>
+</body>
+</html>
+
